@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: lightgray;
+        }
+
+        .calculator {
+            background-color: black;
+            padding: 20px;
+            border-radius: 10px;
+            width: 350px;
+        }
+
+        #display {
+            width: 100%;
+            height: 50px;
+            font-size: 24px;
+            text-align: right;
+            margin-bottom: 10px;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        .keys {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        button {
+            width: 18%;
+            margin: 1%;
+            padding: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: lightgray;
+        }
+
+        .operator {
+            background-color: orange;
+            color: white;
+        }
+
+        .science {
+            background-color: gray;
+            color: white;
+        }
+
+        .clear {
+            background-color: red;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" readonly>
+
+    <div class="keys">
+        <button class="science" onclick="calculateSin()">sin</button>
+        <button class="science" onclick="calculateCos()">cos</button>
+        <button class="science" onclick="calculateTan()">tan</button>
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="clear" onclick="deleteLast()">DEL</button>
+
+        <button class="science" onclick="calculateSqrt()">√</button>
+        <button class="science" onclick="calculateSquare()">x²</button>
+        <button onclick="appendToDisplay('7')">7</button>
+        <button onclick="appendToDisplay('8')">8</button>
+        <button onclick="appendToDisplay('9')">9</button>
+
+        <button class="science" onclick="calculateLog()">log</button>
+        <button class="operator" onclick="appendToDisplay('/')">/</button>
+        <button onclick="appendToDisplay('4')">4</button>
+        <button onclick="appendToDisplay('5')">5</button>
+        <button onclick="appendToDisplay('6')">6</button>
+
+        <button class="science" onclick="appendToDisplay('**')">^</button>
+        <button class="operator" onclick="appendToDisplay('*')">*</button>
+        <button onclick="appendToDisplay('1')">1</button>
+        <button onclick="appendToDisplay('2')">2</button>
+        <button onclick="appendToDisplay('3')">3</button>
+
+        <button class="science" onclick="calculatePi()">π</button>
+        <button class="operator" onclick="appendToDisplay('-')">-</button>
+        <button onclick="appendToDisplay('0')">0</button>
+        <button onclick="appendToDisplay('.')">.</button>
+        <button class="operator" onclick="appendToDisplay('+')">+</button>
+
+        <button class="science" onclick="calculatePercent()">%</button>
+        <button class="science" onclick="calculateReciprocal()">1/x</button>
+        <button class="operator" onclick="calculateResult()">=</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById("display");
+
+    function appendToDisplay(input) {
+        display.value += input;
+    }
+
+    function clearDisplay() {
+        display.value = "";
+    }
+
+    function deleteLast() {
+        display.value = display.value.slice(0, -1);
+    }
+
+    function calculateResult() {
+        try {
+            display.value = eval(display.value);
+        } catch {
+            display.value = "Error";
+        }
+    }
+
+    function calculateSin() {
+        display.value = Math.sin(display.value * Math.PI / 180);
+    }
+
+    function calculateCos() {
+        display.value = Math.cos(display.value * Math.PI / 180);
+    }
+
+    function calculateTan() {
+        display.value = Math.tan(display.value * Math.PI / 180);
+    }
+
+    function calculateSqrt() {
+        display.value = Math.sqrt(display.value);
+    }
+
+    function calculateSquare() {
+        display.value = display.value * display.value;
+    }
+
+    function calculateLog() {
+        display.value = Math.log10(display.value);
+    }
+
+    function calculateReciprocal() {
+        display.value = 1 / display.value;
+    }
+
+    function calculatePercent() {
+        display.value = display.value / 100;
+    }
+
+    function calculatePi() {
+        display.value = Math.PI;
+    }
+</script>
+
+</body>
+</html>
